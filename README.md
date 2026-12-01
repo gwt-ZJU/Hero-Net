@@ -13,27 +13,6 @@ HERO-Net couples two components:
 
 Cold-start protocol: MoGERNN-style **random masking** — every training batch randomly masks ~30% of the high-quality stations as virtual cold-start (VS) targets whose history is zeroed, while all stations keep supervision on future horizons. AAS/VS are per-batch roles, not fixed station identities.
 
-## Results (8-city average, test set)
-
-| | VS-MAE | VS-RMSE | AAS-MAE | AAS-RMSE |
-|---|---:|---:|---:|---:|
-| HERO-Net | **63.80** | **103.85** | **58.62** | **104.97** |
-
-Per-city metrics of the released checkpoints (see *Pretrained weights* below):
-
-| City | VS-MAE | VS-RMSE | AAS-MAE | AAS-RMSE | best epoch |
-|---|---:|---:|---:|---:|---:|
-| Chengdu | 101.63 | 141.17 | 58.25 | 85.26 | 46 |
-| Chongqing | 62.22 | 115.63 | 72.01 | 145.43 | 22 |
-| Guangzhou | 59.14 | 90.41 | 101.02 | 159.18 | 46 |
-| Shenzhen | 48.20 | 89.28 | 47.36 | 76.80 | 49 |
-| Hangzhou | 44.87 | 90.57 | 22.66 | 52.61 | 46 |
-| Nanjing | 67.54 | 107.31 | 51.45 | 80.15 | 37 |
-| Wuhan | 53.62 | 83.53 | 55.31 | 142.35 | 44 |
-| Xi'an | 73.17 | 112.92 | 60.89 | 97.99 | 32 |
-
-(MAE/RMSE in kWh on the true load scale; VS = randomly masked cold-start stations, AAS = observed stations; fixed seeded test mask.)
-
 ## Repository layout
 
 ```
